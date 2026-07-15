@@ -58,29 +58,29 @@ bool
 make_ipv4_endpoint (std::string_view text, std::uint16_t port,
     sockaddr_in& endpoint, std::string& error_message) {
 
-    sockaddr_in result{} ;
+    sockaddr_in parsed{} ;
 
-    result.sin_family = AF_INET ;
-    result.sin_port = htons(port) ;
+    parsed.sin_family = AF_INET ;
+    parsed.sin_port = htons(port) ;
 
     const std::string address{text} ;
-    const int code = inet_pton(AF_INET, address.c_str(), &result.sin_addr) ;
+    const int conversion_result = inet_pton(AF_INET, address.c_str(), &parsed.sin_addr) ;
 
-    if (code == 0) {
+    if (conversion_result == 0) {
 
         error_message = "invalid IPv4 address '" + address + "': numeric IPv4 address required" ;
         return false ;
 
     }
 
-    if (code == -1) {
+    if (conversion_result == -1) {
 
         error_message = "inet_pton failed: " + std::string{std::strerror(errno)} ;
         return false ;
 
     }
 
-    endpoint = result ;
+    endpoint = parsed ;
     error_message.clear() ;
     return true ;
 
