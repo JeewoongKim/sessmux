@@ -41,13 +41,8 @@ enum class ProtocolError {
 
 } ;
 
-// TODO: Convert host-order Header fields to the 16-byte network wire format.
 [[nodiscard]] EncodedHeader encode_header(const Header& header) ;
-
-// TODO: Convert the 16-byte network wire format to host-order Header fields.
 [[nodiscard]] Header decode_header(const EncodedHeader& encoded) ;
-
-// TODO: Check whether a decoded Header follows the Phase 1 protocol rules.
 [[nodiscard]] ProtocolError validate_header(const Header& header) ;
 
 } // namespace sessmux
