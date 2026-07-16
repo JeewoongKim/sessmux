@@ -64,7 +64,7 @@ make_ipv4_endpoint (std::string_view text, std::uint16_t port,
     parsed.sin_port = htons(port) ;
 
     const std::string address{text} ;
-    const int conversion_result = inet_pton(AF_INET, address.c_str(), &parsed.sin_addr) ;
+    const int conversion_result = ::inet_pton(AF_INET, address.c_str(), &parsed.sin_addr) ;
 
     if (conversion_result == 0) {
 
