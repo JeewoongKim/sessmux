@@ -33,7 +33,7 @@ parse_port (std::string_view text, std::uint16_t& port, std::string& error_messa
         if (value > 65535U) {
 
             error_message = "invalid port '" + std::string{text}
-                + "': expected a value in range 1..65535" ;
+                            + "': expected a value in range 1..65535" ;
             return false ;
 
         }

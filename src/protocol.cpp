@@ -19,19 +19,18 @@ encode_header (const Header& header) {
     const std::uint32_t magic_network = htonl(header.magic) ;
     const std::uint16_t version_network = htons(header.version) ;
     const std::uint16_t message_type_network = 
-        htons(static_cast<std::uint16_t>(header.message_type)) ;
+                                    htons(static_cast<std::uint16_t>(header.message_type)) ;
     const std::uint32_t request_id_network = htonl(header.request_id) ;
     const std::uint32_t payload_len_network = htonl(header.payload_length) ;
 
     std::memcpy(encoded.data() + kMagicOffset, &magic_network, sizeof(magic_network)) ;
-    std::memcpy(encoded.data() + kVersionOffset, &version_network,
-        sizeof(version_network)) ;
+    std::memcpy(encoded.data() + kVersionOffset, &version_network, sizeof(version_network)) ;
     std::memcpy(encoded.data() + kMessageTypeOffset, &message_type_network,
-        sizeof(message_type_network)) ;
+                sizeof(message_type_network)) ;
     std::memcpy(encoded.data() + kRequestIdOffset, &request_id_network,
-        sizeof(request_id_network)) ;
+                sizeof(request_id_network)) ;
     std::memcpy(encoded.data() + kPayloadLengthOffset, &payload_len_network,
-        sizeof(payload_len_network)) ;
+                sizeof(payload_len_network)) ;
 
     return encoded ;
 
@@ -49,14 +48,13 @@ decode_header (const EncodedHeader& encoded) {
     std::uint32_t payload_length_network{} ;
 
     std::memcpy(&magic_network, encoded.data() + kMagicOffset, sizeof(magic_network)) ;
-    std::memcpy(&version_network, encoded.data() + kVersionOffset,
-        sizeof(version_network)) ;
+    std::memcpy(&version_network, encoded.data() + kVersionOffset, sizeof(version_network)) ;
     std::memcpy(&message_type_network, encoded.data() + kMessageTypeOffset,
-        sizeof(message_type_network)) ;
+                sizeof(message_type_network)) ;
     std::memcpy(&request_id_network, encoded.data() + kRequestIdOffset,
-        sizeof(request_id_network)) ;
+                sizeof(request_id_network)) ;
     std::memcpy(&payload_length_network, encoded.data() + kPayloadLengthOffset,
-        sizeof(payload_length_network)) ;
+                 sizeof(payload_length_network)) ;
 
     header.magic = ntohl(magic_network) ;
     header.version = ntohs(version_network) ;

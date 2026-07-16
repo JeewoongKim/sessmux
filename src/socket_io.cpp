@@ -16,7 +16,7 @@ send_all (int socket_fd, std::span<const std::byte> data) {
     while (total_bytes_written < data.size()) {
 
         const ssize_t send_result = ::send(socket_fd, data.data() + total_bytes_written, 
-            data.size() - total_bytes_written, MSG_NOSIGNAL) ;
+                                            data.size() - total_bytes_written, MSG_NOSIGNAL) ;
 
         if (send_result > 0) {
 
@@ -58,7 +58,7 @@ read_exact (int socket_fd, std::span<std::byte> buffer) {
     while (total_bytes_read < buffer.size()) {
 
         const ssize_t read_result = recv(socket_fd, buffer.data() + total_bytes_read,
-            buffer.size() - total_bytes_read, 0) ;
+                                            buffer.size() - total_bytes_read, 0) ;
 
         if (read_result > 0) {
 
@@ -77,8 +77,8 @@ read_exact (int socket_fd, std::span<std::byte> buffer) {
 
                 result.status = ReadStatus::UnexpectedEof ;
                 result.error_message = "peer closed the connection after " +
-                    std::to_string(total_bytes_read) + " of " +
-                    std::to_string(buffer.size()) + " bytes were read" ;
+                                        std::to_string(total_bytes_read) + " of " +
+                                        std::to_string(buffer.size()) + " bytes were read" ;
 
             }
 
