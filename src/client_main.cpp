@@ -9,12 +9,40 @@
 #include <string>
 #include <algorithm>
 #include <vector>
+#include <string_view>
 
 #include <sys/socket.h>
 #include <unistd.h>
 
+namespace {
+
+void
+print_usage (const std::string_view program) {
+
+    std::cerr << "Usage: " << program << " <server-ipv4> <port> <message>\n"
+              << "Example: " << program << " 127.0.0.1 9000 \"hello sessmux\"\n" ;
+
+}
+
+}
+
 int
 main (int argc, char * argv[]) {
+
+    if (argc == 2 && std::string_view{argv[1]} == "--help") {
+
+        print_usage(argv[0]) ;
+        return 0 ;
+
+    }
+
+    if (argc != 4) {
+
+        std::cerr << "error: invalid arguments\n" ;
+        print_usage(argv[0]) ;
+        return 1 ;
+
+    }
 
     std::string server_address = argv[1] ;
     std::string port_text = argv[2] ;

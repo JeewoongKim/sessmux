@@ -8,9 +8,37 @@
 #include <vector>
 #include <cerrno>
 #include <cstring>
+#include <string_view>
+
+namespace {
+
+void
+print_usage (const std::string_view program) {
+
+    std::cerr << "Usage: " << program << " <bind-ipv4> <port>\n"
+              << "Example: " << program << " 127.0.0.1 9000\n" ;
+
+}
+
+} // namespace
 
 int
 main (int argc, char * argv[]) {
+
+    if (argc == 2 && std::string_view{argv[1]} == "--help") {
+
+        print_usage(argv[0]) ;
+        return 0 ;
+
+    }
+
+    if (argc != 3) {
+
+        std::cerr << "error: invalid arguments\n" ;
+        print_usage(argv[0]) ;
+        return 1 ;
+
+    }
 
     const std::string bind_address = argv[1] ;
     const std::string port_text = argv[2] ;
