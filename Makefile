@@ -3,6 +3,10 @@ CPPFLAGS := -Iinclude
 CXXFLAGS := -std=c++20 -Wall -Wextra -Wpedantic -g -O0
 
 BUILD_DIR := build
+TEST_DIR := tests
+TEST_BUILD_DIR := $(BUILD_DIR)/tests
+
+PROTOCOL_TEST := $(TEST_BUILD_DIR)/protocol_test
 
 COMMON_SRCS := \
 	src/protocol.cpp \
@@ -15,7 +19,9 @@ CLIENT_SRCS := src/client_main.cpp $(COMMON_SRCS)
 SERVER_BIN := $(BUILD_DIR)/sessmux_ref_server
 CLIENT_BIN := $(BUILD_DIR)/sessmux_client
 
-.PHONY: all server client clean
+TEST_BINS := $(PROTOCOL_TEST)
+
+.PHONY: all server client clean test
 
 all: server client
 
@@ -33,3 +39,15 @@ $(CLIENT_BIN): $(CLIENT_SRCS)
 
 clean:
 	 rm -rf $(BUILD_DIR)
+
+test: $(TEST_BINS) $(PROTOCOL_TEST)
+
+$(PROTOCOL_TEST): \
+		$(TEST_DIR)/protocol_test.cpp \
+		$(TEST_DIR)/test_helpers.hpp \
+		src/protocol.cpp
+	mkdir -p $(TEST_BUILD_DIR)
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -Itests \
+		$(TEST_DIR)/protocol_test.cpp \
+		src/protocol.cpp \
+		-o $(PROTOCOL_TEST)
